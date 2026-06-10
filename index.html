@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>날씨돌 월드컵 미니게임</title>
+    <!-- SHARE_META -->
+    <link rel="stylesheet" href="./style.css?v=65" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="날씨돌 월드컵 미니게임">
+      <div class="game-stage">
+        <section class="rank-stack" id="rankStack" aria-live="polite">
+          <div class="rank-card-back rank-card-back-a"></div>
+          <div class="rank-card-back rank-card-back-b"></div>
+          <div class="rank-card-main">
+            <div class="rank-metric">
+              <span>현재 골</span>
+              <strong id="rankGoals">0골</strong>
+            </div>
+            <div class="rank-metric">
+              <span>내 최고 기록</span>
+              <strong id="rankPosition">0골</strong>
+            </div>
+            <div class="rank-metric rank-metric-spacer" aria-hidden="true">
+              <span></span>
+              <strong id="rankNextGoals"></strong>
+            </div>
+          </div>
+        </section>
+        <canvas id="game" width="320" height="180"></canvas>
+        <button class="shoot-button" id="shootButton" type="button" aria-label="슛!">
+          <span>슛!</span>
+        </button>
+      </div>
+      <section class="rank-modal hidden" id="rankModal" aria-live="polite">
+        <form class="rank-panel" id="rankForm">
+          <p class="rank-kicker">도전 결과</p>
+          <h1 id="rankTitle">기록</h1>
+          <p class="rank-copy" id="rankCopy"></p>
+          <div class="record-summary" id="rankList"></div>
+          <section class="share-preview hidden" id="sharePreview" aria-live="polite">
+            <div class="share-card" id="shareCard">
+              <div class="share-visual">
+                <img class="share-dol" src="./assets/goalkeeper.png" alt="" />
+                <img class="share-ball" src="./assets/football.svg" alt="" />
+              </div>
+              <p class="share-kicker">날씨돌 월드컵</p>
+              <strong id="shareHeadline">나는 0골 넣었어</strong>
+              <p id="shareText">너도 할 수 있겠어?</p>
+            </div>
+            <div class="share-actions">
+              <button type="button" id="shareConfirm">공유하기</button>
+              <button type="button" id="shareClose">닫기</button>
+            </div>
+          </section>
+          <div class="rank-actions">
+            <button type="button" id="shareScore">공유</button>
+            <button type="button" id="rankSkip">다시</button>
+          </div>
+        </form>
+      </section>
+      <section class="app-modal hidden" id="appModal" aria-live="polite">
+        <div class="app-panel">
+          <p class="app-kicker">무료 도전 3회 완료</p>
+          <h1>날씨돌 앱에서<br />무제한 플레이</h1>
+          <p>앱을 설치하고 날씨돌 월드컵 미니게임을 계속 도전하세요.</p>
+          <div class="app-actions">
+            <a href="https://weatherstone.co.kr/" target="_blank" rel="noopener">앱 깔고 무제한 플레이</a>
+          </div>
+        </div>
+      </section>
+      <section class="tutorial-layer hidden" id="tutorialLayer" aria-live="polite">
+        <div class="tutorial-shade"></div>
+        <div class="tutorial-dol-wrap">
+          <img class="tutorial-dol" src="./assets/goalkeeper.png" alt="날씨돌" />
+        </div>
+        <div class="tutorial-bubble">
+          <p class="tutorial-name">날씨돌</p>
+          <p class="tutorial-text" id="tutorialText"></p>
+          <button class="tutorial-next" id="tutorialNext" type="button">다음</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js?v=65"></script>
+  </body>
+</html>
